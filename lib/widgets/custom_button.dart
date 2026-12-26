@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../app_style.dart';
 
 // CustomButton: our own full-width button.
-// We use it on the Login and Sign up pages so all buttons look the same.
+// We use it on Login, Sign up, Settings and the Vibe result,
+// so all the main buttons of the app look the same.
 class CustomButton extends StatelessWidget {
   // The words written on the button.
   final String text;

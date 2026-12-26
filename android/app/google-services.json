@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "342849388659",
+    "project_id": "mobilefinal-17831",
+    "storage_bucket": "mobilefinal-17831.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:342849388659:android:402731641fac88abfdea06",
+        "android_client_info": {
+          "package_name": "com.example.muftimidproj"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "342849388659-l7nrddh2qj8ugjhb9lmukerg010hj2lt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.muftimidproj",
+            "certificate_hash": "b5c8a3f6d9d1a594a58678708f5eb62f9b62f9f4"
+          }
+        },
+        {
+          "client_id": "342849388659-sm5q0vtf724ephf21vrvc3lbpbd2othj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIAF7HghBbKA6ckZOu4rjlsEPB8BWCk4E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "342849388659-sm5q0vtf724ephf21vrvc3lbpbd2othj.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "342849388659-de4p81punf947s4s5puckt3c7sfmm86n.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.muftimidproj"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

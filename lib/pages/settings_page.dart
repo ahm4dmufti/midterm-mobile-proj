@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:provider/provider.dart';
 
 import '../app_style.dart';
+import '../providers/settings_provider.dart';
+import '../providers/user_provider.dart';
 import '../widgets/custom_button.dart';
+import 'login_page.dart';
 
-// SettingsPage: a dark mode switch and Arabic / English buttons.
+// SettingsPage: dark mode, Arabic / English, and Log out.
 class SettingsPage extends StatelessWidget {
-  // The function from MyApp that turns dark mode on (true) or off (false).
-  // It came down through the constructors: MyApp -> Splash -> Onboarding -> Login -> Home -> here.
-  final ValueChanged<bool> onThemeChanged;
-
-  const SettingsPage({super.key, required this.onThemeChanged});
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Is the app dark right now? We ask the current theme.
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    // watch: the page builds again when the settings change.
+    final settings = context.watch<SettingsProvider>();
 
     return Scaffold(
       appBar: AppBar(title: Text('settings'.tr())),
@@ -25,18 +25,14 @@ class SettingsPage extends StatelessWidget {
           children: [
             // ----- Dark mode -----
             Card(
-              // SwitchListTile = a row with an icon, a title and a switch.
               child: SwitchListTile(
                 secondary: const Icon(Icons.dark_mode, color: mainColor),
                 title: Text('dark_mode'.tr()),
                 activeThumbColor: mainColor,
-                // The switch is ON when the app is dark.
-                value: isDark,
-                // When the user flips the switch, tell MyApp the new value.
-                // MyApp calls setState and the whole app changes theme.
-                onChanged: (value) {
-                  onThemeChanged(value);
-                },
+                value: settings.isDark,
+                // The provider saves the new value and calls notifyListeners(),
+                // then MyApp builds again with the dark theme.
+                onChanged: (value) => settings.changeTheme(value),
               ),
             ),
             const SizedBox(height: appSpacing),
@@ -47,7 +43,6 @@ class SettingsPage extends StatelessWidget {
                 padding: const EdgeInsets.all(appSpacing),
                 child: Column(
                   children: [
-                    // A row with the language icon and the word "Language".
                     Row(
                       children: [
                         const Icon(Icons.language, color: mainColor),
@@ -59,33 +54,50 @@ class SettingsPage extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: appSpacing),
-                    // The two language buttons next to each other.
                     Row(
                       children: [
-                        // Expanded gives each button half of the width.
                         Expanded(
                           child: CustomButton(
                             text: 'english'.tr(),
-                            // setLocale changes the language of the whole app.
-                            onPressed: () {
-                              context.setLocale(const Locale('en'));
-                            },
+                            onPressed: () =>
+                                settings.changeLanguage(context, 'en'),
                           ),
                         ),
                         const SizedBox(width: appSpacing),
                         Expanded(
                           child: CustomButton(
                             text: 'arabic'.tr(),
-                            // Arabic also flips the layout to right-to-left.
-                            onPressed: () {
-                              context.setLocale(const Locale('ar'));
-                            },
+                            onPressed: () =>
+                                settings.changeLanguage(context, 'ar'),
                           ),
                         ),
                       ],
                     ),
                   ],
                 ),
+              ),
+            ),
+            const SizedBox(height: appSpacing),
+
+            // ----- Log out -----
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.logout, color: Colors.red),
+                title: Text(
+                  'logout'.tr(),
+                  style: const TextStyle(color: Colors.red),
+                ),
+                onTap: () async {
+                  await context.read<UserProvider>().logout();
+                  if (!context.mounted) return;
+                  // Open Login and remove all the other pages,
+                  // so Back cannot go back to Home after logging out.
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => const LoginPage()),
+                    (route) => false,
+                  );
+                },
               ),
             ),
           ],

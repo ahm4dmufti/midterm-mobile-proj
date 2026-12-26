@@ -8,13 +8,9 @@ import 'onboarding_page.dart';
 
 // SplashScreen: the first page. It shows the logo and the app name
 // with a small animation, then after 3 seconds it opens the onboarding.
-// It is a StatefulWidget because we need initState() to start the timer.
+// It is a StatefulWidget only because we need initState() to start the timer.
 class SplashScreen extends StatefulWidget {
-  // The function from MyApp that turns dark mode on or off.
-  // This page does not use it, it only passes it on to the next page.
-  final ValueChanged<bool> onThemeChanged;
-
-  const SplashScreen({super.key, required this.onThemeChanged});
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -29,14 +25,11 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(const Duration(seconds: 3), () {
       // If the page was closed during the 3 seconds, stop here.
       if (!mounted) return;
-      // pushReplacement opens the onboarding and REMOVES the splash,
+      // pushReplacement opens the next page and REMOVES the splash,
       // so pressing Back later does not show the splash again.
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) =>
-              OnboardingPage(onThemeChanged: widget.onThemeChanged),
-        ),
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
       );
     });
   }

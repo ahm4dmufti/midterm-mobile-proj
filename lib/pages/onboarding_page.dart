@@ -6,22 +6,25 @@ import '../app_style.dart';
 import 'login_page.dart';
 
 // OnboardingPage: 3 intro pages made with the introduction_screen package.
-// Each page has a picture, a title and a short text.
+// Each page has a big icon, a title and a short text.
 class OnboardingPage extends StatelessWidget {
-  // The function from MyApp that turns dark mode on or off.
-  // This page does not use it, it only passes it on to the next page.
-  final ValueChanged<bool> onThemeChanged;
-
-  const OnboardingPage({super.key, required this.onThemeChanged});
+  const OnboardingPage({super.key});
 
   // This function opens the Login page.
   // We call it from both the Skip button and the Done button.
   void goToLogin(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => LoginPage(onThemeChanged: onThemeChanged),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
+    );
+  }
+
+  // The picture of one page: a big icon inside a light circle.
+  Widget buildIcon(IconData icon) {
+    return CircleAvatar(
+      radius: 90,
+      backgroundColor: mainColor.withValues(alpha: 0.15),
+      child: Icon(icon, size: 90, color: mainColor),
     );
   }
 
@@ -33,17 +36,17 @@ class OnboardingPage extends StatelessWidget {
         PageViewModel(
           title: 'onboarding1_title'.tr(),
           body: 'onboarding1_body'.tr(),
-          image: Image.asset('assets/images/camels.jpg', width: 250),
+          image: buildIcon(Icons.photo_library),
         ),
         PageViewModel(
           title: 'onboarding2_title'.tr(),
           body: 'onboarding2_body'.tr(),
-          image: Image.asset('assets/images/shakwa.jpg', width: 250),
+          image: buildIcon(Icons.auto_awesome),
         ),
         PageViewModel(
           title: 'onboarding3_title'.tr(),
           body: 'onboarding3_body'.tr(),
-          image: Image.asset('assets/images/projector.jpg', width: 250),
+          image: buildIcon(Icons.lock_open),
         ),
       ],
 

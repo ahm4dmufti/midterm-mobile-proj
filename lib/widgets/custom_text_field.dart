@@ -11,6 +11,9 @@ class CustomTextField extends StatelessWidget {
   // The small icon at the start of the box.
   final IconData icon;
 
+  // The controller lets the page READ what the user typed (controller.text).
+  final TextEditingController controller;
+
   // If true, the text is hidden with dots (for passwords).
   final bool isPassword;
 
@@ -18,12 +21,14 @@ class CustomTextField extends StatelessWidget {
     super.key,
     required this.hint,
     required this.icon,
+    required this.controller,
     this.isPassword = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: controller,
       // Hide the text when this is a password field.
       obscureText: isPassword,
       decoration: InputDecoration(
