@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 // AuthService: ALL the talking to Firebase Authentication lives here.
@@ -31,6 +32,13 @@ class AuthService {
 
   // CONTINUE WITH GOOGLE (the bonus).
   Future<User?> signInWithGoogle() async {
+    // In a web browser (Chrome) Firebase opens the Google popup by itself.
+    if (kIsWeb) {
+      final result = await _auth.signInWithPopup(GoogleAuthProvider());
+      return result.user;
+    }
+
+    // On a phone we use the google_sign_in package.
     if (!_googleReady) {
       await GoogleSignIn.instance.initialize();
       _googleReady = true;
@@ -48,7 +56,7 @@ class AuthService {
 
   // LOG OUT from Google (if we used it) and from Firebase.
   Future<void> logout() async {
-    if (_googleReady) await GoogleSignIn.instance.signOut();
+    if (!kIsWeb && _googleReady) await GoogleSignIn.instance.signOut();
     await _auth.signOut();
   }
 }

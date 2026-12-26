@@ -44,6 +44,8 @@ class UserProvider extends ChangeNotifier {
       _errorMessage = null;
     } catch (e) {
       // Google failed, or the user closed the Google window.
+      // debugPrint writes the real error in the console, to help us fix it.
+      debugPrint('Google sign-in error: $e');
       _errorMessage = 'error_google';
     }
     notifyListeners();
