@@ -47,6 +47,30 @@ const ColorScheme darkColors = ColorScheme(
   outline: Color(0xFF4A3E34),
 );
 
+// The color of a button for each state: a bit darker when the mouse is on it
+// (hovered) and darker again while it is pressed, so the user SEES it react.
+WidgetStateProperty<Color> buttonColor(Color color) {
+  return WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.pressed)) {
+      return Color.alphaBlend(Colors.black26, color);
+    }
+    if (states.contains(WidgetState.hovered)) {
+      return Color.alphaBlend(Colors.black12, color);
+    }
+    return color;
+  });
+}
+
+// The shadow of a button for each state: it "lifts up" when hovered
+// and goes back down flat when pressed, like a real button.
+WidgetStateProperty<double> buttonShadow() {
+  return WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.pressed)) return 1;
+    if (states.contains(WidgetState.hovered)) return 6;
+    return 0;
+  });
+}
+
 // buildTheme: makes the full theme for light or dark, English or Arabic.
 // MyApp calls it every time the settings change.
 ThemeData buildTheme({required bool isDark, required bool isArabic}) {
@@ -111,26 +135,48 @@ ThemeData buildTheme({required bool isDark, required bool isArabic}) {
     ),
 
     // The main buttons: full width, tall, pill-shaped, terracotta.
+    // copyWith adds the hover / pressed colors and shadows from above.
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: colors.primary,
-        foregroundColor: colors.onPrimary,
-        minimumSize: const Size.fromHeight(56),
-        shape: const StadiumBorder(),
-        elevation: 0,
-        textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-      ),
+      style:
+          ElevatedButton.styleFrom(
+            foregroundColor: colors.onPrimary,
+            shadowColor: colors.primary,
+            minimumSize: const Size.fromHeight(56),
+            shape: const StadiumBorder(),
+            textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ).copyWith(
+            backgroundColor: buttonColor(colors.primary),
+            elevation: buttonShadow(),
+          ),
     ),
 
     // The second buttons (like Google): the same shape, but only a border.
+    // When hovered or pressed they fill with a soft color and the border
+    // turns terracotta.
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.onSurface,
-        minimumSize: const Size.fromHeight(56),
-        shape: const StadiumBorder(),
-        side: BorderSide(color: colors.outline),
-        textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      ),
+      style:
+          OutlinedButton.styleFrom(
+            foregroundColor: colors.onSurface,
+            minimumSize: const Size.fromHeight(56),
+            shape: const StadiumBorder(),
+            textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+          ).copyWith(
+            backgroundColor: WidgetStateProperty.resolveWith((states) {
+              final active =
+                  states.contains(WidgetState.hovered) ||
+                  states.contains(WidgetState.pressed);
+              return active ? colors.surfaceContainer : Colors.transparent;
+            }),
+            side: WidgetStateProperty.resolveWith((states) {
+              final active =
+                  states.contains(WidgetState.hovered) ||
+                  states.contains(WidgetState.pressed);
+              return BorderSide(
+                color: active ? colors.primary : colors.outline,
+                width: active ? 2 : 1,
+              );
+            }),
+          ),
     ),
 
     // Text fields: filled boxes with no border, terracotta border when typing.

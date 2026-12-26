@@ -18,11 +18,13 @@ class SettingsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Changes the language. setLocale changes all the texts
-  // and flips the layout to right-to-left for Arabic.
-  void changeLanguage(BuildContext context, String code) {
+  // Changes the language. setLocale loads the new JSON file, changes all
+  // the texts and flips the layout to right-to-left for Arabic.
+  // We WAIT (await) until the new texts are loaded, and only then call
+  // notifyListeners(), so the pages build again with the new language.
+  Future<void> changeLanguage(BuildContext context, String code) async {
+    await context.setLocale(Locale(code));
     _languageCode = code;
-    context.setLocale(Locale(code));
     notifyListeners();
   }
 }

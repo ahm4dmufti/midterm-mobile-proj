@@ -18,7 +18,9 @@ class VibeBanner extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(appRadius),
-      child: Container(
+      // Ink (not Container) paints the gradient UNDER the InkWell ripple,
+      // so the user sees the ripple and the hover color on the banner.
+      child: Ink(
         padding: const EdgeInsets.all(appSpacing * 1.25),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(appRadius),
