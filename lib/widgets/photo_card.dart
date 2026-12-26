@@ -4,7 +4,9 @@ import '../app_style.dart';
 import '../models/photo.dart';
 import 'network_photo.dart';
 
-// PhotoCard: one box in the Home grid with the picture, its name and its likes.
+// PhotoCard: one photo in the Home grid. The picture fills the whole card,
+// a dark fade at the bottom makes the white title easy to read,
+// and a small badge at the top shows the likes.
 class PhotoCard extends StatelessWidget {
   // The photo this card shows.
   final Photo photo;
@@ -22,29 +24,56 @@ class PhotoCard extends StatelessWidget {
       // InkWell makes the card tappable and shows a ripple effect.
       child: InkWell(
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        // Stack puts widgets on top of each other: picture, fade, texts.
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            // Expanded lets the picture take all the space above the texts.
-            Expanded(child: NetworkPhoto(url: photo.smallUrl)),
-            Padding(
-              padding: const EdgeInsets.all(appSpacing / 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // The name on one line; "..." if it is too long.
-                  Text(
-                    photo.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  // The likes in our main color.
-                  Text(
-                    '♥ ${photo.likes}',
-                    style: const TextStyle(color: mainColor),
-                  ),
-                ],
+            // 1. The picture.
+            NetworkPhoto(url: photo.smallUrl),
+
+            // 2. The fade: see-through at the top, dark at the bottom.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.5, 1],
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
+            ),
+
+            // 3. The likes badge in the top corner.
+            PositionedDirectional(
+              top: appSpacing / 2,
+              end: appSpacing / 2,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '♥ ${photo.likes}',
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                ),
+              ),
+            ),
+
+            // 4. The title at the bottom, at most 2 lines.
+            PositionedDirectional(
+              start: appSpacing * 0.75,
+              end: appSpacing * 0.75,
+              bottom: appSpacing * 0.75,
+              child: Text(
+                photo.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                ),
               ),
             ),
           ],

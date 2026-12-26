@@ -2,7 +2,6 @@
   "app_name": "Mufti Gallery",
   "app_slogan": "Find your vibe",
   "skip": "Skip",
-  "next": "Next",
   "done": "Done",
   "onboarding1_title": "Endless Photos",
   "onboarding1_body": "Browse beautiful photos from photographers all over the world.",
@@ -28,7 +27,6 @@
   "dark_mode": "Dark mode",
   "language": "Language",
   "logout": "Log out",
-  "details": "Details",
   "description": "Description",
   "likes": "likes",
   "try_again": "Try again",
@@ -44,12 +42,13 @@
   "error_google": "Google sign-in failed. Please try again.",
   "error_unknown": "Something went wrong. Please try again.",
   "error_loading": "Could not load the photos. Check your internet and try again.",
-  "english": "English",
-  "arabic": "العربية",
   "vibe_cars": "Vintage Cars",
   "vibe_fashion": "Retro Fashion",
   "vibe_music": "Vinyl & Old Music",
   "vibe_cameras": "Old Cameras",
   "vibe_interior": "Antique Rooms",
-  "vibe_streets": "Old Streets"
+  "vibe_streets": "Old Streets",
+  "vibe_banner_body": "Like or skip 12 vintage photos and discover your style.",
+  "vintage_picks": "Vintage picks",
+  "vibe_question": "Do you like this one?"
 }

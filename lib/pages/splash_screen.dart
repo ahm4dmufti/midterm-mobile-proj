@@ -36,42 +36,48 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      // The whole background is our main color.
-      backgroundColor: mainColor,
-      body: Center(
+      body: Container(
+        // The background: dark espresso at the top, terracotta at the bottom.
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [const Color(0xFF2B2118), theme.colorScheme.primary],
+          ),
+        ),
         child: Column(
-          // Put the logo and the texts in the middle of the screen.
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // The logo: fades in and grows from small to normal size.
-            const AppLogo(size: 140)
+            const AppLogo(size: 130, ringColor: Colors.white)
                 .animate()
-                .fadeIn(duration: const Duration(milliseconds: 800))
-                .scale(duration: const Duration(milliseconds: 800)),
+                .fadeIn(duration: 800.ms)
+                .scale(duration: 800.ms, curve: Curves.easeOutBack),
 
-            const SizedBox(height: appSpacing),
+            const SizedBox(height: appSpacing * 1.5),
 
-            // The app name: fades in a bit later and slides up.
+            // The app name in the big serif font: fades in and slides up.
             Text(
-                  'app_name'.tr(),
-                  style: const TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                )
-                .animate()
-                .fadeIn(delay: const Duration(milliseconds: 500))
-                .slideY(begin: 0.5),
+              'app_name'.tr(),
+              style: theme.textTheme.displaySmall?.copyWith(
+                color: Colors.white,
+              ),
+            ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.4),
 
             const SizedBox(height: appSpacing / 2),
 
-            // The small slogan under the name: just fades in at the end.
+            // The slogan in small capital letters with space between them.
             Text(
-              'app_slogan'.tr(),
-              style: const TextStyle(fontSize: 16, color: Colors.white70),
-            ).animate().fadeIn(delay: const Duration(milliseconds: 1000)),
+              'app_slogan'.tr().toUpperCase(),
+              style: const TextStyle(
+                color: Colors.white70,
+                letterSpacing: 4,
+              ),
+            ).animate().fadeIn(delay: 1000.ms),
           ],
         ),
       ),

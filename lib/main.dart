@@ -68,17 +68,12 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      // The light theme: all default colors are made from our one main color.
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: mainColor)),
-      // The dark theme: the same main color, but with dark backgrounds.
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: mainColor,
-          brightness: Brightness.dark,
-        ),
+      // The whole look of the app comes from buildTheme() in app_style.dart.
+      // It changes with dark mode and with the language (Arabic has its own font).
+      theme: buildTheme(
+        isDark: settings.isDark,
+        isArabic: settings.languageCode == 'ar',
       ),
-      // Which of the two themes to use, based on the provider.
-      themeMode: settings.isDark ? ThemeMode.dark : ThemeMode.light,
       // The first page that opens.
       home: const SplashScreen(),
     );

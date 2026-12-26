@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../app_style.dart';
 import '../providers/user_provider.dart';
-import '../widgets/app_logo.dart';
 import '../widgets/app_message.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_text_field.dart';
@@ -76,12 +75,15 @@ class _SignUpPageState extends State<SignUpPage> {
       // An empty AppBar gives us the Back arrow automatically.
       appBar: AppBar(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(appSpacing),
+        padding: const EdgeInsets.fromLTRB(
+          appSpacing * 1.5,
+          0,
+          appSpacing * 1.5,
+          appSpacing * 1.5,
+        ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const AppLogo(size: 80),
-            const SizedBox(height: appSpacing),
-
             PageHeader(
               title: 'signup_title'.tr(),
               subtitle: 'signup_subtitle'.tr(),
@@ -90,44 +92,43 @@ class _SignUpPageState extends State<SignUpPage> {
 
             CustomTextField(
               hint: 'full_name'.tr(),
-              icon: Icons.person,
+              icon: Icons.person_outline,
               controller: nameController,
             ),
             const SizedBox(height: appSpacing),
-
             CustomTextField(
               hint: 'email'.tr(),
-              icon: Icons.email,
+              icon: Icons.mail_outline,
               controller: emailController,
             ),
             const SizedBox(height: appSpacing),
-
             CustomTextField(
               hint: 'password'.tr(),
-              icon: Icons.lock,
+              icon: Icons.lock_outline,
               controller: passwordController,
               isPassword: true,
             ),
             const SizedBox(height: appSpacing),
-
             CustomTextField(
               hint: 'confirm_password'.tr(),
-              icon: Icons.lock_outline,
+              icon: Icons.lock_reset,
               controller: confirmController,
               isPassword: true,
             ),
-            const SizedBox(height: appSpacing * 2),
+            const SizedBox(height: appSpacing * 1.5),
 
             CustomButton(text: 'sign_up'.tr(), onPressed: signUp),
             const SizedBox(height: appSpacing),
 
             // "Already have an account? Log in" -> goes back to Login with pop.
-            SwitchPageText(
-              question: 'have_account'.tr(),
-              linkText: 'login'.tr(),
-              onTap: () {
-                Navigator.pop(context);
-              },
+            Center(
+              child: SwitchPageText(
+                question: 'have_account'.tr(),
+                linkText: 'login'.tr(),
+                onTap: () {
+                  Navigator.pop(context);
+                },
+              ),
             ),
           ],
         ),

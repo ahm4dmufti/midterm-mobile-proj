@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app needs the internet for Firebase and the Unsplash photos. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="muftimidproj"
         android:name="${applicationName}"

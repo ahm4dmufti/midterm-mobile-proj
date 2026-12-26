@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../app_style.dart';
 import '../providers/settings_provider.dart';
 import '../providers/user_provider.dart';
-import '../widgets/custom_button.dart';
 import 'login_page.dart';
 
 // SettingsPage: dark mode, Arabic / English, and Log out.
@@ -14,94 +13,73 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     // watch: the page builds again when the settings change.
     final settings = context.watch<SettingsProvider>();
 
     return Scaffold(
       appBar: AppBar(title: Text('settings'.tr())),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(appSpacing),
-        child: Column(
-          children: [
-            // ----- Dark mode -----
-            Card(
-              child: SwitchListTile(
-                secondary: const Icon(Icons.dark_mode, color: mainColor),
-                title: Text('dark_mode'.tr()),
-                activeThumbColor: mainColor,
-                value: settings.isDark,
-                // The provider saves the new value and calls notifyListeners(),
-                // then MyApp builds again with the dark theme.
-                onChanged: (value) => settings.changeTheme(value),
-              ),
-            ),
-            const SizedBox(height: appSpacing),
-
-            // ----- Language -----
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(appSpacing),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.language, color: mainColor),
-                        const SizedBox(width: appSpacing),
-                        Text(
-                          'language'.tr(),
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: appSpacing),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomButton(
-                            text: 'english'.tr(),
-                            onPressed: () =>
-                                settings.changeLanguage(context, 'en'),
-                          ),
-                        ),
-                        const SizedBox(width: appSpacing),
-                        Expanded(
-                          child: CustomButton(
-                            text: 'arabic'.tr(),
-                            onPressed: () =>
-                                settings.changeLanguage(context, 'ar'),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+        children: [
+          // ----- Language and dark mode, together in one card -----
+          Card(
+            child: Column(
+              children: [
+                // Language: two joined buttons "EN | ع", the chosen one is filled.
+                ListTile(
+                  leading: Icon(Icons.translate, color: colors.primary),
+                  title: Text('language'.tr()),
+                  trailing: SegmentedButton<String>(
+                    showSelectedIcon: false,
+                    segments: const [
+                      ButtonSegment(value: 'en', label: Text('EN')),
+                      ButtonSegment(value: 'ar', label: Text('ع')),
+                    ],
+                    selected: {settings.languageCode},
+                    onSelectionChanged: (selection) {
+                      settings.changeLanguage(context, selection.first);
+                    },
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(height: appSpacing),
+                const Divider(height: 1, indent: appSpacing, endIndent: appSpacing),
 
-            // ----- Log out -----
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.logout, color: Colors.red),
-                title: Text(
-                  'logout'.tr(),
-                  style: const TextStyle(color: Colors.red),
+                // Dark mode switch.
+                SwitchListTile(
+                  secondary: Icon(Icons.dark_mode_outlined, color: colors.primary),
+                  title: Text('dark_mode'.tr()),
+                  value: settings.isDark,
+                  // The provider saves the new value and calls notifyListeners(),
+                  // then MyApp builds again with the dark theme.
+                  onChanged: (value) => settings.changeTheme(value),
                 ),
-                onTap: () async {
-                  await context.read<UserProvider>().logout();
-                  if (!context.mounted) return;
-                  // Open Login and remove all the other pages,
-                  // so Back cannot go back to Home after logging out.
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => const LoginPage()),
-                    (route) => false,
-                  );
-                },
-              ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: appSpacing),
+
+          // ----- Log out -----
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.logout, color: colors.error),
+              title: Text(
+                'logout'.tr(),
+                style: TextStyle(color: colors.error),
+              ),
+              onTap: () async {
+                await context.read<UserProvider>().logout();
+                if (!context.mounted) return;
+                // Open Login and remove all the other pages,
+                // so Back cannot go back to Home after logging out.
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                  (route) => false,
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../app_style.dart';
-
 // CustomTextField: our own input box with an icon and a hint.
-// We use it for name, email and password on Login and Sign up.
+// Its look (filled box, rounded corners, colors) comes from
+// inputDecorationTheme in app_style.dart.
 class CustomTextField extends StatelessWidget {
   // The grey text shown inside the box before the user types.
   final String hint;
@@ -29,19 +28,8 @@ class CustomTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
-      // Hide the text when this is a password field.
       obscureText: isPassword,
-      decoration: InputDecoration(
-        hintText: hint,
-        prefixIcon: Icon(icon, color: mainColor),
-        // Normal border with rounded corners.
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        // Border when the user taps the field: thicker and in our main color.
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: mainColor, width: 2),
-        ),
-      ),
+      decoration: InputDecoration(hintText: hint, prefixIcon: Icon(icon)),
     );
   }
 }

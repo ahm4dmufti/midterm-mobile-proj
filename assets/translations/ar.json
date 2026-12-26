@@ -2,7 +2,6 @@
   "app_name": "معرض المفتي",
   "app_slogan": "اكتشف ذوقك",
   "skip": "تخطي",
-  "next": "التالي",
   "done": "تم",
   "onboarding1_title": "صور لا تنتهي",
   "onboarding1_body": "تصفح صوراً جميلة من مصورين حول العالم.",
@@ -28,7 +27,6 @@
   "dark_mode": "الوضع الداكن",
   "language": "اللغة",
   "logout": "تسجيل الخروج",
-  "details": "التفاصيل",
   "description": "الوصف",
   "likes": "إعجاب",
   "try_again": "حاول مرة أخرى",
@@ -44,12 +42,13 @@
   "error_google": "فشل تسجيل الدخول باستخدام Google. حاول مرة أخرى.",
   "error_unknown": "حدث خطأ ما. حاول مرة أخرى.",
   "error_loading": "تعذر تحميل الصور. تحقق من الإنترنت وحاول مرة أخرى.",
-  "english": "English",
-  "arabic": "العربية",
   "vibe_cars": "سيارات كلاسيكية",
   "vibe_fashion": "أزياء قديمة",
   "vibe_music": "أسطوانات وموسيقى قديمة",
   "vibe_cameras": "كاميرات قديمة",
   "vibe_interior": "غرف عتيقة",
-  "vibe_streets": "شوارع قديمة"
+  "vibe_streets": "شوارع قديمة",
+  "vibe_banner_body": "أعجب بـ 12 صورة كلاسيكية أو تخطاها واكتشف ذوقك.",
+  "vintage_picks": "مختارات كلاسيكية",
+  "vibe_question": "هل تعجبك هذه الصورة؟"
 }

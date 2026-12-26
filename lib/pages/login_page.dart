@@ -74,16 +74,19 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Scaffold(
       body: SafeArea(
         // SingleChildScrollView lets the page scroll when the keyboard opens.
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(appSpacing),
+          padding: const EdgeInsets.all(appSpacing * 1.5),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: appSpacing * 2),
-              const AppLogo(),
               const SizedBox(height: appSpacing),
+              const AppLogo(size: 64),
+              const SizedBox(height: appSpacing * 2),
 
               PageHeader(
                 title: 'login_title'.tr(),
@@ -93,46 +96,66 @@ class _LoginPageState extends State<LoginPage> {
 
               CustomTextField(
                 hint: 'email'.tr(),
-                icon: Icons.email,
+                icon: Icons.mail_outline,
                 controller: emailController,
               ),
               const SizedBox(height: appSpacing),
-
               CustomTextField(
                 hint: 'password'.tr(),
-                icon: Icons.lock,
+                icon: Icons.lock_outline,
                 controller: passwordController,
                 isPassword: true,
               ),
-              const SizedBox(height: appSpacing * 2),
+              const SizedBox(height: appSpacing * 1.5),
 
               CustomButton(text: 'login'.tr(), onPressed: login),
-              const SizedBox(height: appSpacing),
+              const SizedBox(height: appSpacing * 1.5),
 
-              Text('or'.tr()),
-              const SizedBox(height: appSpacing),
+              // ——— or ———
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: appSpacing),
+                    child: Text(
+                      'or'.tr(),
+                      style: TextStyle(color: colors.onSurfaceVariant),
+                    ),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: appSpacing * 1.5),
 
-              // Continue with Google (the bonus).
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: OutlinedButton(
-                  onPressed: loginWithGoogle,
-                  child: Text('continue_google'.tr()),
+              // Continue with Google (the bonus). Its look comes from outlinedButtonTheme.
+              OutlinedButton.icon(
+                onPressed: loginWithGoogle,
+                icon: const Text(
+                  'G',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF4285F4),
+                  ),
                 ),
+                label: Text('continue_google'.tr()),
               ),
               const SizedBox(height: appSpacing),
 
               // "Don't have an account? Sign up" -> opens the Sign up page.
-              SwitchPageText(
-                question: 'no_account'.tr(),
-                linkText: 'sign_up'.tr(),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const SignUpPage()),
-                  );
-                },
+              Center(
+                child: SwitchPageText(
+                  question: 'no_account'.tr(),
+                  linkText: 'sign_up'.tr(),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignUpPage(),
+                      ),
+                    );
+                  },
+                ),
               ),
             ],
           ),

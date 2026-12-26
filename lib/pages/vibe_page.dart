@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 import '../app_style.dart';
@@ -7,8 +8,8 @@ import '../providers/vibe_provider.dart';
 import '../widgets/network_photo.dart';
 import 'vibe_result_page.dart';
 
-// VibePage: shows random photos one by one. The user taps the heart (like)
-// or the X (skip). After the last photo we open the result page.
+// VibePage: shows random vintage photos one by one. The user taps the heart
+// (like) or the X (skip). After the last photo we open the result page.
 class VibePage extends StatelessWidget {
   const VibePage({super.key});
 
@@ -25,6 +26,9 @@ class VibePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(title: Text('find_your_vibe'.tr())),
       body: Consumer<VibeProvider>(
@@ -43,44 +47,70 @@ class VibePage extends StatelessWidget {
           final current = vibe.currentPhoto;
           if (current == null) return const SizedBox();
 
-          // 4. The counter, the photo and the two buttons.
+          // 4. The question, the progress, the photo and the two buttons.
           return Padding(
             padding: const EdgeInsets.all(appSpacing),
             child: Column(
               children: [
-                Text(
-                  '${vibe.currentNumber} / ${vibe.total}',
-                  style: const TextStyle(fontSize: 18, color: mainColor),
+                // "Do you like this one?"   "3 / 12"
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'vibe_question'.tr(),
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                    Text(
+                      '${vibe.currentNumber} / ${vibe.total}',
+                      style: TextStyle(
+                        color: colors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: appSpacing / 2),
+                // The bar fills up as the user goes through the photos.
+                LinearProgressIndicator(
+                  value: vibe.currentNumber / vibe.total,
+                  minHeight: 6,
+                  borderRadius: BorderRadius.circular(3),
+                  backgroundColor: colors.surfaceContainer,
                 ),
                 const SizedBox(height: appSpacing),
+
+                // The photo takes all the space that is left.
+                // animate(key: ...) replays the animation for every new photo.
                 Expanded(
-                  child: NetworkPhoto(
-                    // The key makes Flutter show the new picture
-                    // instead of keeping the old one while it loads.
-                    key: ValueKey(current.photo.id),
-                    url: current.photo.regularUrl,
-                    borderRadius: 16,
-                  ),
+                  child:
+                      NetworkPhoto(
+                            url: current.photo.regularUrl,
+                            borderRadius: 28,
+                          )
+                          .animate(key: ValueKey(current.photo.id))
+                          .fadeIn(duration: 300.ms)
+                          .scaleXY(begin: 0.94, curve: Curves.easeOut),
                 ),
-                const SizedBox(height: appSpacing),
+                const SizedBox(height: appSpacing * 1.5),
+
+                // X (skip) and heart (like).
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // X = skip.
-                    IconButton.filled(
-                      iconSize: 40,
+                    IconButton.outlined(
+                      iconSize: 36,
+                      padding: const EdgeInsets.all(18),
                       icon: const Icon(Icons.close),
-                      style: IconButton.styleFrom(backgroundColor: Colors.grey),
                       onPressed: () {
                         vibe.skip();
                         openResultIfFinished(context, vibe);
                       },
                     ),
-                    // Heart = like.
                     IconButton.filled(
-                      iconSize: 40,
+                      iconSize: 44,
+                      padding: const EdgeInsets.all(22),
                       icon: const Icon(Icons.favorite),
-                      style: IconButton.styleFrom(backgroundColor: mainColor),
                       onPressed: () {
                         vibe.like();
                         openResultIfFinished(context, vibe);
@@ -88,6 +118,7 @@ class VibePage extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: appSpacing),
               ],
             ),
           );

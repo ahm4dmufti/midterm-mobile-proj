@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../app_style.dart';
-
 // SwitchPageText: a line like "Don't have an account? Sign up".
 // The first part is normal text, the second part is a link you can tap.
 // We use it at the bottom of the Login and Sign up pages.
@@ -24,21 +22,20 @@ class SwitchPageText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Wrap puts the two parts next to each other, centered.
-    // It is like a Row, but if the screen is too narrow it moves
-    // the link to the next line instead of overflowing.
+    final colors = Theme.of(context).colorScheme;
+    // Wrap is like a Row, but it moves the link to the next line
+    // if the screen is too narrow, instead of overflowing.
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(question),
-        // TextButton is a button that looks like a text link.
+        Text(question, style: TextStyle(color: colors.onSurfaceVariant)),
         TextButton(
           onPressed: onTap,
           child: Text(
             linkText,
-            style: const TextStyle(
-              color: mainColor,
+            style: TextStyle(
+              color: colors.primary,
               fontWeight: FontWeight.bold,
             ),
           ),

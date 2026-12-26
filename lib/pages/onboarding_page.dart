@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
-import '../app_style.dart';
 import 'login_page.dart';
 
 // OnboardingPage: 3 intro pages made with the introduction_screen package.
@@ -19,53 +18,89 @@ class OnboardingPage extends StatelessWidget {
     );
   }
 
-  // The picture of one page: a big icon inside a light circle.
-  Widget buildIcon(IconData icon) {
-    return CircleAvatar(
-      radius: 90,
-      backgroundColor: mainColor.withValues(alpha: 0.15),
-      child: Icon(icon, size: 90, color: mainColor),
+  // The picture of one page: an icon inside two circles, like an old stamp.
+  Widget buildIcon(BuildContext context, IconData icon) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: 220,
+      height: 220,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: colors.surfaceContainer,
+        border: Border.all(color: colors.outline),
+      ),
+      child: Center(
+        child: CircleAvatar(
+          radius: 70,
+          backgroundColor: colors.primary,
+          child: Icon(icon, size: 64, color: colors.onPrimary),
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    // The style of the 3 pages: serif title, soft body text.
+    final decoration = PageDecoration(
+      titleTextStyle: theme.textTheme.headlineMedium!,
+      bodyTextStyle: theme.textTheme.bodyLarge!.copyWith(
+        color: colors.onSurfaceVariant,
+      ),
+      imagePadding: const EdgeInsets.only(top: 48),
+      pageColor: colors.surface,
+    );
+
     return IntroductionScreen(
-      // The list of our 3 pages.
+      globalBackgroundColor: colors.surface,
       pages: [
         PageViewModel(
           title: 'onboarding1_title'.tr(),
           body: 'onboarding1_body'.tr(),
-          image: buildIcon(Icons.photo_library),
+          image: buildIcon(context, Icons.photo_camera_back),
+          decoration: decoration,
         ),
         PageViewModel(
           title: 'onboarding2_title'.tr(),
           body: 'onboarding2_body'.tr(),
-          image: buildIcon(Icons.auto_awesome),
+          image: buildIcon(context, Icons.auto_awesome),
+          decoration: decoration,
         ),
         PageViewModel(
           title: 'onboarding3_title'.tr(),
           body: 'onboarding3_body'.tr(),
-          image: buildIcon(Icons.lock_open),
+          image: buildIcon(context, Icons.lock_open),
+          decoration: decoration,
         ),
       ],
 
-      // Show the Skip button on the first pages.
       showSkipButton: true,
-      // The texts of the three buttons (from the translation files).
-      skip: Text('skip'.tr(), style: const TextStyle(color: mainColor)),
-      next: Text('next'.tr(), style: const TextStyle(color: mainColor)),
+      skip: Text(
+        'skip'.tr(),
+        style: TextStyle(color: colors.onSurfaceVariant),
+      ),
+      next: Icon(Icons.arrow_forward, color: colors.primary),
       done: Text(
         'done'.tr(),
-        style: const TextStyle(color: mainColor, fontWeight: FontWeight.bold),
+        style: TextStyle(color: colors.primary, fontWeight: FontWeight.bold),
       ),
 
       // What happens when the user taps Skip or Done: open the Login page.
       onSkip: () => goToLogin(context),
       onDone: () => goToLogin(context),
 
-      // The little dots at the bottom: the current page dot is in our main color.
-      dotsDecorator: const DotsDecorator(activeColor: mainColor),
+      // The dots at the bottom: the current one is a long terracotta pill.
+      dotsDecorator: DotsDecorator(
+        color: colors.outline,
+        activeColor: colors.primary,
+        activeSize: const Size(24, 10),
+        activeShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(5),
+        ),
+      ),
     );
   }
 }

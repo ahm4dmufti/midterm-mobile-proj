@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_style.dart';
 
-// PageHeader: a big title with a small grey line under it.
+// PageHeader: a big serif title with a small soft line under it.
 // We use it at the top of the Login and Sign up pages.
 class PageHeader extends StatelessWidget {
   // The big text, for example "Welcome back".
@@ -15,23 +15,18 @@ class PageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
+      // Start = left in English, right in Arabic.
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // The big title in our main color.
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: mainColor,
-          ),
-        ),
-        // A small gap (half of our normal spacing).
+        Text(title, style: theme.textTheme.headlineLarge),
         const SizedBox(height: appSpacing / 2),
-        // The small grey subtitle.
         Text(
           subtitle,
-          style: const TextStyle(fontSize: 16, color: Colors.grey),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );
