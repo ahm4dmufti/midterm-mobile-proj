@@ -52,10 +52,15 @@ class VibeProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      for (final vibe in allVibes) {
-        final photos = await _service.fetchRandomPhotos(vibe.query, 2);
-        for (final photo in photos) {
-          _photos.add(VibePhoto(photo: photo, vibe: vibe));
+      // Ask for all 6 vibes at the same time (not one after another),
+      // so we only wait as long as the slowest request.
+      final results = await Future.wait(
+        allVibes.map((vibe) => _service.fetchRandomPhotos(vibe.query, 2)),
+      );
+      // results[i] holds the photos of allVibes[i].
+      for (int i = 0; i < allVibes.length; i++) {
+        for (final photo in results[i]) {
+          _photos.add(VibePhoto(photo: photo, vibe: allVibes[i]));
         }
       }
       // Mix the photos so the same vibe does not come twice in a row.
